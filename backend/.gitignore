@@ -1,0 +1,4 @@
+venv
+.env
+fcm_config.json
+scripts

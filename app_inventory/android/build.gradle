@@ -1,0 +1,60 @@
+// allprojects {
+//     repositories {
+//         google()
+//         mavenCentral()
+//     }
+// }
+
+// rootProject.buildDir = "../build"
+// subprojects {
+//     project.buildDir = "${rootProject.buildDir}/${project.name}"
+// }
+// subprojects {
+//     project.evaluationDependsOn(":app")
+
+//     project.afterEvaluate {
+//         if (project.hasProperty('android')) {
+//             if (project.android.namespace == null) {
+//                 def manifestFile = project.file('src/main/AndroidManifest.xml')
+//                 if (manifestFile.exists()) {
+//                     try {
+//                         def parsedManifest = new groovy.xml.XmlParser().parse(manifestFile)
+//                         if (parsedManifest.@package) {
+//                             project.android.namespace = parsedManifest.@package
+//                         } else {
+//                             project.android.namespace = "com.example.${project.name.replace('-', '_')}"
+//                         }
+//                     } catch (Exception e) {
+//                         project.android.namespace = "com.example.${project.name.replace('-', '_')}"
+//                     }
+//                 } else {
+//                     project.android.namespace = "com.example.${project.name.replace('-', '_')}"
+//                 }
+//             }
+//         }
+//     }
+// }
+
+// tasks.register("clean", Delete) {
+//     delete rootProject.buildDir
+// }
+
+
+
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = "../build"
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
